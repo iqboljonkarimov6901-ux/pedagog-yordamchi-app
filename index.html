@@ -14,15 +14,12 @@
       --text: #f1f5f9;
       --muted: #8fa3bf;
       --accent: #10b981;
+      --accent-2: #22c55e;
       --accent-soft: rgba(16, 185, 129, 0.14);
       --accent-border: rgba(16, 185, 129, 0.35);
       --blue: #38bdf8;
       --blue-soft: rgba(56, 189, 248, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.14);
-      --border: rgba(148, 163, 184, 0.14);
+      --border: rgba(148, 163, 184, 0.16);
     }
 
     * {
@@ -38,327 +35,51 @@
       color: var(--text);
       min-height: 100vh;
       padding: 14px 14px 92px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .app-container {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
     }
 
-    /* Top bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .header {
+      background: linear-gradient(145deg, #112238 0%, #0b1422 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 16px;
       margin-bottom: 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #042117;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .user-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      color: var(--text);
-      max-width: 150px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .user-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    /* Hero card */
-    .hero {
-      background: linear-gradient(145deg, #112238 0%, #0b1422 100%);
-      border: 1px solid var(--accent-border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
+    .header h1 {
       font-size: 19px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       line-height: 1.25;
     }
 
-    .hero p {
+    .header p {
       font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 14px;
     }
 
-    .stats-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .stats {
-      display: flex;
-      gap: 16px;
-    }
-
-    .stat-item strong {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .stat-item span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #032016;
-      border: none;
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .btn-block {
-      width: 100%;
-      justify-content: center;
-      padding: 12px 16px;
-      font-size: 13.5px;
+    .badge {
+      display: inline-block;
       margin-top: 10px;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 11px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    /* Section labels */
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 16px 0 10px;
-    }
-
-    .sec-title {
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .sec-link {
-      font-size: 12px;
-      color: #34d399;
-      background: none;
-      border: none;
       font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Tools grid */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .tool-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 13px;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .tool-card:hover {
-      border-color: rgba(148, 163, 184, 0.3);
-      background: var(--surface-2);
-    }
-
-    .tool-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .icon-emerald { background: var(--accent-soft); color: #34d399; }
-    .icon-blue { background: var(--blue-soft); color: var(--blue); }
-    .icon-amber { background: var(--amber-soft); color: var(--amber); }
-    .icon-purple { background: var(--purple-soft); color: var(--purple); }
-
-    .tool-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-bottom: 3px;
-      color: var(--text);
-    }
-
-    .tool-desc {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* Templates list */
-    .template-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .template-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .template-item:hover {
-      background: var(--surface-2);
-      border-color: rgba(148, 163, 184, 0.28);
-    }
-
-    .template-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .template-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
+      background: var(--blue-soft);
       color: var(--blue);
-      flex-shrink: 0;
+      border: 1px solid rgba(56, 189, 248, 0.25);
     }
 
-    .template-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .template-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .chevron {
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    /* Views */
-    .view {
+    .section {
       display: none;
     }
 
-    .view.active {
+    .section.active {
       display: block;
     }
 
@@ -371,12 +92,13 @@
     }
 
     .card h2 {
-      font-size: 15px;
+      font-size: 15.5px;
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
     .card p {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
       margin-bottom: 10px;
     }
@@ -384,11 +106,14 @@
     label {
       display: block;
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
       margin: 10px 0 5px;
     }
 
-    input, select, textarea {
+    input,
+    select,
+    textarea {
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
@@ -399,9 +124,244 @@
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
     }
 
     textarea {
-      min-height: 1
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--blue);
+      color: #062235;
+      margin-top: 10px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn.success {
+      background: var(--accent-2);
+      color: #042117;
+    }
+
+    .output-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0c1524;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 8px;
+      gap: 6px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .nav-btn.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <h1 id="greeting">Assalomu alaykum, Ustoz!</h1>
+      <p>Maktab va MTT pedagoglari uchun raqamli yordamchi</p>
+      <span class="badge" id="userBadge">Telegram Mini App</span>
+    </div>
+
+    <!-- 1-bo'lim: Asosiy -->
+    <div id="home" class="section active">
+      <div class="card">
+        <h2>Malaka oshirish va hujjatlar</h2>
+        <p>MTT va maktab pedagoglarining malaka oshirish ma’lumotlarini tekshirish hamda rasmiy topshiriq/xat namunasini tez tayyorlash.</p>
+        <button class="btn" type="button" onclick="switchTab('docs')">Hujjat tayyorlashga o‘tish</button>
+      </div>
+
+      <div class="card">
+        <h2>Tezkor eslatma</h2>
+        <p>LMS Avloniy tizimidagi ma’lumotlar bilan amaliy holatni solishtirib, har bir pedagog bo‘yicha oxirgi malaka oshirish sanasini aniqlik bilan tekshiring.</p>
+      </div>
+    </div>
+
+    <!-- 2-bo'lim: Hujjat konstruktori -->
+    <div id="docs" class="section">
+      <div class="card">
+        <h2>Topshiriq / Ma’lumotnoma namunasini tuzish</h2>
+
+        <label for="orgType">Tashkilot turi</label>
+        <select id="orgType">
+          <option value="MTT">Maktabgacha ta’lim tashkiloti (MTT)</option>
+          <option value="Maktab">Umumta’lim maktabi</option>
+        </select>
+
+        <label for="docTitle">Mavzu / Vazifa</label>
+        <input id="docTitle" type="text" placeholder="Masalan: Pedagoglar malaka oshirish ma’lumotlarini solishtirish" />
+
+        <label for="deadline">Muddat</label>
+        <input id="deadline" type="date" />
+
+        <button class="btn" type="button" onclick="generateDoc()">Matn tayyorlash</button>
+
+        <div id="docResult" class="output-box" style="display:none;"></div>
+        <button id="copyBtn" class="btn success" type="button" style="display:none;" onclick="copyDoc()">Matndan nusxa olish</button>
+      </div>
+    </div>
+
+    <!-- 3-bo'lim: Yordamchi -->
+    <div id="help" class="section">
+      <div class="card">
+        <h2>Pedagogik yordamchi</h2>
+        <p>Savol yoki yo‘nalishni kiriting — tezkor yo‘riqnoma matni shakllantiriladi.</p>
+        <textarea id="questionInput" placeholder="Masalan: MTT tarbiyachilari uchun malaka oshirish jadvalini qanday rasmiylashtirish kerak?"></textarea>
+        <button class="btn" type="button" onclick="generateTip()">Yo‘riqnoma chiqarish</button>
+        <div id="tipResult" class="output-box" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" type="button" data-tab="home" onclick="switchTab('home')">Asosiy</button>
+    <button class="nav-btn" type="button" data-tab="docs" onclick="switchTab('docs')">Hujjat</button>
+    <button class="nav-btn" type="button" data-tab="help" onclick="switchTab('help')">Yordamchi</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (user && user.first_name) {
+          document.getElementById("greeting").textContent = `Assalomu alaykum, ${user.first_name}!`;
+          if (user.id) {
+            document.getElementById("userBadge").textContent = `ID: ${user.id}`;
+          }
+        }
+      } catch (e) {
+        console.warn("Telegram WebApp init error:", e);
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".section").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((el) => el.classList.remove("active"));
+
+      const targetSection = document.getElementById(tabId);
+      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+
+      if (targetSection) targetSection.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+    }
+
+    function generateDoc() {
+      const org = document.getElementById("orgType").value;
+      const title = document.getElementById("docTitle").value.trim() || "Pedagog kadrlar ma’lumotlarini aniqlashtirish";
+      const deadline = document.getElementById("deadline").value || "belgilangan muddatgacha";
+
+      const text =
+`TOPSHIRIQ / MA’LUMOTNOMA LOYIHASI
+
+Tashkilot: ${org}
+Mavzu: ${title}
+Ijro muddati: ${deadline}
+
+Vazifalar:
+1. Pedagog kadrlarning malaka oshirish kurslaridan o‘tgan sanalarini tizimdagi ma’lumotlar bilan solishtirish.
+2. Aniqlangan tafovutlar yuzasidan asoslantirilgan jadvalni shakllantirish.
+3. Tayyorlangan ma’lumotlarni belgilangan muddatda mas’ulga taqdim etish.`;
+
+      const box = document.getElementById("docResult");
+      box.textContent = text;
+      box.style.display = "block";
+      document.getElementById("copyBtn").style.display = "block";
+    }
+
+    function copyDoc() {
+      const text = document.getElementById("docResult").textContent;
+      if (!text) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => alert("Matn nusxalandi!"))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand("copy");
+        alert("Matn nusxalandi!");
+      } catch (e) {
+        alert("Nusxalab bo‘lmadi, matnni qo‘lda belgilab oling.");
+      }
+      document.body.removeChild(helper);
+    }
+
+    function generateTip() {
+      const q = document.getElementById("questionInput").value.trim();
+      const box = document.getElementById("tipResult");
+      if (!q) {
+        box.textContent = "Avval savol yoki mavzuni yozing.";
+        box.style.display = "block";
+        return;
+      }
+      box.textContent =
+`«${q}» bo‘yicha tavsiya:
+
+• Avvalo amaldagi ichki buyruq va hujjatlar asosida barcha xodimlar ro‘yxatini tekshiring.
+• Har bir pedagogning oxirgi malaka oshirish sertifikati/sanasini alohida ustunda qayd eting.
+• Shartnomalar, buyruqlar va hisobot nusxalarini tartibli papkada saqlang.`;
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>
