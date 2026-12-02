@@ -48,7 +48,6 @@
       margin: 0 auto;
     }
 
-    /* Top bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -113,7 +112,6 @@
       flex-shrink: 0;
     }
 
-    /* Hero card */
     .hero {
       background: linear-gradient(145deg, #112238 0%, #0b1422 100%);
       border: 1px solid var(--accent-border);
@@ -197,11 +195,6 @@
       transform: scale(0.98);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
     .btn-block {
       width: 100%;
       justify-content: center;
@@ -226,10 +219,6 @@
       gap: 6px;
     }
 
-    .btn-secondary:hover {
-      background: var(--surface-3);
-    }
-
     .btn-danger-sm {
       background: var(--danger-soft);
       color: var(--danger);
@@ -248,14 +237,6 @@
       margin-top: 10px;
     }
 
-    .action-row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* Section labels */
     .sec-head {
       display: flex;
       align-items: center;
@@ -280,7 +261,6 @@
       cursor: pointer;
     }
 
-    /* Tools grid */
     .tools-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -332,7 +312,6 @@
       line-height: 1.35;
     }
 
-    /* Templates list */
     .template-list {
       display: flex;
       flex-direction: column;
@@ -394,7 +373,6 @@
       font-size: 16px;
     }
 
-    /* Views */
     .view {
       display: none;
     }
@@ -495,11 +473,6 @@
       cursor: pointer;
     }
 
-    .chip:hover {
-      border-color: var(--accent);
-      color: #34d399;
-    }
-
     .staff-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -561,7 +534,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -612,7 +584,6 @@
   <div id="toast" class="toast">Nusxa olindi!</div>
 
   <div class="app-container">
-    <!-- Top Bar -->
     <div class="topbar">
       <div class="brand">
         <div class="brand-logo">PY</div>
@@ -644,7 +615,7 @@
               <span>Nazorat ro‘yxati</span>
             </div>
           </div>
-          <button class="btn-primary" type="button" onclick="openTab('docs')">Hujjat tuzish →</button>
+          <button class="btn-primary" type="button" id="heroDocsBtn">Hujjat tuzish →</button>
         </div>
       </div>
 
@@ -653,25 +624,25 @@
       </div>
 
       <div class="tools-grid">
-        <button class="tool-card" type="button" onclick="openDocPreset('Topshiriq xati', 'MTT va maktab pedagoglarining malaka oshirish ma’lumotlarini tekshirish')">
+        <button class="tool-card" type="button" data-preset-type="Topshiriq xati" data-preset-topic="MTT va maktab pedagoglarining malaka oshirish ma’lumotlarini tekshirish">
           <div class="tool-icon icon-emerald">✉</div>
           <div class="tool-name">Topshiriq xati</div>
           <div class="tool-desc">O‘quv va ma'muriy xatlar uchun</div>
         </button>
 
-        <button class="tool-card" type="button" onclick="openDocPreset('Buyruq loyihasi', 'Ichki nazorat va metodik ishlar jadvalini tasdiqlash to‘g‘risida')">
+        <button class="tool-card" type="button" data-preset-type="Buyruq loyihasi" data-preset-topic="Ichki nazorat va metodik ishlar jadvalini tasdiqlash to‘g‘risida">
           <div class="tool-icon icon-blue">📋</div>
           <div class="tool-name">Buyruq loyihasi</div>
           <div class="tool-desc">Maktab va MTT buyruqlari</div>
         </button>
 
-        <button class="tool-card" type="button" onclick="openDocPreset('Dars ishlanmasi', 'Zamonaviy interfaol metodlar asosida dars rejasi va maqsadlari')">
+        <button class="tool-card" type="button" data-preset-type="Dars ishlanmasi" data-preset-topic="Zamonaviy interfaol metodlar asosida dars rejasi va maqsadlari">
           <div class="tool-icon icon-purple">📘</div>
           <div class="tool-name">Dars ishlanmasi</div>
           <div class="tool-desc">45 daqiqalik texnologik xarita</div>
         </button>
 
-        <button class="tool-card" type="button" onclick="openTab('assistant')">
+        <button class="tool-card" type="button" data-goto-tab="assistant">
           <div class="tool-icon icon-amber">✦</div>
           <div class="tool-name">AI Maslahatchi</div>
           <div class="tool-desc">Me'yoriy savollarga javob</div>
@@ -680,11 +651,11 @@
 
       <div class="sec-head">
         <span class="sec-title">SO‘NGGI DOLZARB ANDOZALAR</span>
-        <button class="sec-link" type="button" onclick="openTab('docs')">Barchasi</button>
+        <button class="sec-link" type="button" data-goto-tab="docs">Barchasi</button>
       </div>
 
       <div class="template-list">
-        <div class="template-item" onclick="openDocPreset('LMS Avloniy malaka oshirish nazorati', 'Pedagog kadrlarning LMS Avloniy platformasidagi kurs ma’lumotlarini solishtirish')">
+        <div class="template-item" data-preset-type="LMS Avloniy malaka oshirish nazorati" data-preset-topic="Pedagog kadrlarning LMS Avloniy platformasidagi kurs ma’lumotlarini solishtirish">
           <div class="template-left">
             <div class="template-badge">📄</div>
             <div>
@@ -695,7 +666,7 @@
           <span class="chevron">›</span>
         </div>
 
-        <div class="template-item" onclick="openDocPreset('MTT pedagoglari malaka hisoboti', 'Maktabgacha ta’lim tashkiloti tarbiyachilari malaka oshirish holati tahlili')">
+        <div class="template-item" data-preset-type="MTT pedagoglari malaka hisoboti" data-preset-topic="Maktabgacha ta’lim tashkiloti tarbiyachilari malaka oshirish holati tahlili">
           <div class="template-left">
             <div class="template-badge">📊</div>
             <div>
@@ -742,13 +713,13 @@
         <label for="docExtra">Qo‘shimcha band yoki izoh (ixtiyoriy)</label>
         <input id="docExtra" type="text" placeholder="Masalan: Mas'ul — o‘quv ishlari bo‘yicha direktor o‘rinbosari" />
 
-        <button class="btn-primary btn-block" type="button" onclick="buildDocument()">Hujjat matnini yaratish</button>
-        <textarea id="docEditor" class="editor-area" placeholder="Tayyor matn shu yerda paydo bo‘ladi, xohlasangiz bevosita tahrirlashingiz mumkin..."></textarea>
+        <button class="btn-primary btn-block" type="button" id="buildDocBtn">Hujjat matnini yaratish</button>
+        <textarea id="docEditor" class="editor-area" placeholder="Tayyor matn shu yerda paydo bo‘ladi..."></textarea>
 
         <div id="docActions" class="action-row" style="display:none;">
-          <button class="btn-secondary" type="button" onclick="copyEditorText()">Nusxa olish</button>
-          <button class="btn-secondary" type="button" onclick="downloadDocFile()">.TXT yuklash</button>
-          <button class="btn-secondary" type="button" onclick="sendDocToBot()">Botga yuborish</button>
+          <button class="btn-secondary" type="button" id="copyDocBtn">Nusxa olish</button>
+          <button class="btn-secondary" type="button" id="downloadDocBtn">.TXT yuklash</button>
+          <button class="btn-secondary" type="button" id="sendBotBtn">Botga yuborish</button>
         </div>
       </div>
 
@@ -757,4 +728,469 @@
         <p>Pedagoglar malaka oshirish sanalari va solishtirish holatini tezkor qayd etib boring.</p>
 
         <label for="staffName">Xodim F.I.Sh. va lavozimi</label>
-        <input id="staffName" type="text" placeholder="Masalan: Karimova Madina — tarbi
+        <input id="staffName" type="text" placeholder="Masalan: Karimova Madina — tarbiyachi / logoped" />
+
+        <label for="staffDate">Oxirgi malaka oshirish sanasi</label>
+        <input id="staffDate" type="date" />
+
+        <label for="staffStatus">Holat</label>
+        <select id="staffStatus">
+          <option value="Tekshirildi">Tekshirildi (LMS mos)</option>
+          <option value="Solishtirish kerak">Solishtirish kerak</option>
+          <option value="Muddati yaqin">Muddati yaqinlashmoqda</option>
+        </select>
+
+        <button class="btn-primary btn-block" type="button" id="addStaffBtn">Ro‘yxatga qo‘shish</button>
+
+        <label for="staffFilter">Holat bo‘yicha filtrlash</label>
+        <select id="staffFilter">
+          <option value="ALL">Barcha xodimlar</option>
+          <option value="Tekshirildi">Tekshirildi</option>
+          <option value="Solishtirish kerak">Solishtirish kerak</option>
+          <option value="Muddati yaqin">Muddati yaqin</option>
+        </select>
+
+        <div id="staffList"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: AI YORDAMCHI -->
+    <div id="assistant" class="view">
+      <div class="card">
+        <h2>AI Maslahatchi</h2>
+        <p>Pedagogik hujjatlar, LMS Avloniy, MTT/maktab nazorati yoki dars metodikasi bo‘yicha savol yozing.</p>
+
+        <div class="chip-row">
+          <button class="chip" type="button" data-prompt="LMS Avloniy ma’lumotlarini haqiqiy holat bilan qanday solishtirish kerak?">LMS solishtirish</button>
+          <button class="chip" type="button" data-prompt="MTT tarbiyachilari va logopedlar uchun ichki nazorat rejasini qanday tuzaman?">MTT nazorat rejasi</button>
+          <button class="chip" type="button" data-prompt="45 daqiqalik zamonaviy dars ishlanmasining asosiy bosqichlari qanday bo‘ladi?">Dars metodikasi</button>
+        </div>
+
+        <label for="aiPrompt">Savolingiz</label>
+        <textarea id="aiPrompt" placeholder="Savol yoki vazifani batafsil yozing..."></textarea>
+
+        <button id="aiSubmitBtn" class="btn-primary btn-block" type="button">Javob tayyorlash</button>
+        <div id="aiOutput" class="result-box"></div>
+        <button id="copyAiBtn" class="btn-secondary" style="display:none; margin-top:10px;" type="button">Javobdan nusxa olish</button>
+      </div>
+
+      <div class="card">
+        <h2>Backend / Gemini API ulash (ixtiyoriy)</h2>
+        <p>Serveringizda Gemini API'ga ulanadigan <code>/api/ask</code> manzili tayyor bo‘lsa, shu yerga kiriting.</p>
+        <label for="apiEndpoint">Backend endpoint URL</label>
+        <input id="apiEndpoint" type="url" placeholder="https://sizning-domen.uz/api/ask" />
+        <button class="btn-secondary" style="margin-top:10px;" type="button" id="saveEndpointBtn">Manzilni saqlash</button>
+      </div>
+    </div>
+
+    <!-- VIEW 4: QO'LLANMA -->
+    <div id="guide" class="view">
+      <div class="card">
+        <h2>Foydalanish qo‘llanmasi</h2>
+        <p>Ilovadan samarali foydalanish bo‘yicha tartib:</p>
+        <p>1. <b>Asosiy</b> bo‘limidan tayyor andoza yoki tezkor vositani tanlang.</p>
+        <p>2. <b>Hujjatlar</b> bo‘limida hujjat yarating, matnni tahrirlang, <code>.TXT</code> qilib yuklab oling yoki botga yuboring.</p>
+        <p>3. Shu bo‘limdagi <b>Malaka oshirish nazorati</b> orqali pedagoglar holatini qurilma xotirasida saqlab boring.</p>
+        <p>4. <b>AI Maslahatchi</b> bo‘limida tezkor yo‘riqnoma oling yoki backend API manzilingizni ulang.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" type="button" data-tab="home">
+        <span class="ico">🏠</span>
+        <span>Asosiy</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="docs">
+        <span class="ico">📄</span>
+        <span>Hujjatlar</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="assistant">
+        <span class="ico">✦</span>
+        <span>AI Yordamchi</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="guide">
+        <span class="ico">📘</span>
+        <span>Qo'llanma</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        staff: "py_staff_records_v1",
+        endpoint: "py_ai_endpoint_v1",
+        lastDoc: "py_last_doc_v1"
+      };
+
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+          if (user && user.first_name) {
+            const userLabel = document.getElementById("userLabel");
+            const heroGreeting = document.getElementById("heroGreeting");
+            if (userLabel) userLabel.textContent = user.first_name;
+            if (heroGreeting) heroGreeting.textContent = `Assalomu alaykum, ${user.first_name}!`;
+          }
+          if (tg.BackButton) {
+            tg.BackButton.onClick(() => {
+              const activeView = document.querySelector(".view.active");
+              if (activeView && activeView.id !== "home") {
+                openTab("home");
+              }
+            });
+          }
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+      }
+
+      function openTab(tabId) {
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+        const targetView = document.getElementById(tabId);
+        const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+        if (targetView) targetView.classList.add("active");
+        if (targetBtn) targetBtn.classList.add("active");
+
+        if (tg && tg.BackButton) {
+          if (tabId === "home") tg.BackButton.hide();
+          else tg.BackButton.show();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openDocPreset(type, topic) {
+        openTab("docs");
+        const select = document.getElementById("docType");
+        const topicInput = document.getElementById("docTopic");
+        if (select && Array.from(select.options).some(o => o.value === type)) {
+          select.value = type;
+        }
+        if (topicInput) topicInput.value = topic;
+      }
+
+      function buildDocument() {
+        const orgKind = document.getElementById("orgKind").value;
+        const docType = document.getElementById("docType").value;
+        const org = document.getElementById("orgName").value.trim() || "Ta'lim tashkiloti";
+        const topic = document.getElementById("docTopic").value.trim() || "Pedagogik faoliyatni tashkil etish va nazorat qilish";
+        const dateVal = document.getElementById("docDate").value || "belgilangan muddat";
+        const extra = document.getElementById("docExtra").value.trim();
+
+        let bodyLines = [
+          "1. Mavzu doirasida amaldagi hujjatlar, buyruqlar va haqiqiy holatni o‘rganish hamda solishtirish.",
+          "2. Aniqlangan tafovut yoki kamchiliklar yuzasidan aniq dalillarga tayangan tahliliy ma’lumot tayyorlash.",
+          "3. Ijro natijasini belgilangan muddatda mas’ul rahbarga yozma/elektron shaklda taqdim etish."
+        ];
+
+        if (docType.includes("LMS Avloniy") || docType.includes("malaka")) {
+          bodyLines = [
+            "1. Pedagog kadrlarning malaka oshirish kurslari sanalari va sertifikat ma’lumotlarini tizimdagi yozuvlar bilan solishtirish.",
+            "2. Kursdan o‘tgan, muddati yaqinlashgan yoki ma’lumotlari yangilanishi lozim bo‘lgan xodimlar ro‘yxatini alohida shakllantirish.",
+            "3. Aniqlangan farqlar bo‘yicha tuzatish/aniqlashtirish takliflarini belgilangan muddatgacha taqdim etish."
+          ];
+        } else if (docType === "Dars ishlanmasi") {
+          bodyLines = [
+            "1. Dars maqsadlari: ta’limiy, tarbiyaviy va rivojlantiruvchi vazifalarni aniq belgilash.",
+            "2. Dars bosqichlari: tashkiliy qism, yangi mavzuni tushuntirish, mustahkamlash va baholash mezonlari.",
+            "3. Kerakli resurslar: ko‘rgazmali vositalar, tarqatma materiallar va uyga vazifa topshiriqlari."
+          ];
+        }
+
+        if (extra) {
+          bodyLines.push(`4. Qo‘shimcha ko‘rsatma: ${extra}`);
+        }
+
+        const content =
+`${docType.toUpperCase()}
+
+Muassasa turi: ${orgKind}
+Tashkilot: ${org}
+Sana / Muddat: ${dateVal}
+Mavzu: ${topic}
+
+Asosiy bandlar:
+${bodyLines.join("\n")}`;
+
+        const editor = document.getElementById("docEditor");
+        editor.value = content;
+        editor.style.display = "block";
+        document.getElementById("docActions").style.display = "grid";
+        try { localStorage.setItem(STORAGE_KEYS.lastDoc, content); } catch (e) {}
+        showToast("Hujjat tayyorlandi!");
+      }
+
+      function copyRawString(text) {
+        if (!text || !text.trim()) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast("Nusxa olindi!"))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand("copy");
+          showToast("Nusxa olindi!");
+        } catch (e) {
+          showToast("Nusxalab bo‘lmadi");
+        }
+        document.body.removeChild(helper);
+      }
+
+      function downloadDocFile() {
+        const text = document.getElementById("docEditor").value;
+        if (!text.trim()) return;
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "pedagog-hujjat.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(".TXT fayl yuklandi!");
+      }
+
+      function sendDocToBot() {
+        const text = document.getElementById("docEditor").value.trim();
+        if (!text) return;
+        if (tg && typeof tg.sendData === "function") {
+          tg.sendData(JSON.stringify({ type: "document", content: text }));
+          showToast("Botga yuborildi!");
+        } else {
+          copyRawString(text);
+          showToast("Bot muhiti topilmadi, matn nusxalandi");
+        }
+      }
+
+      async function runAssistant() {
+        const prompt = document.getElementById("aiPrompt").value.trim();
+        const box = document.getElementById("aiOutput");
+        const copyBtn = document.getElementById("copyAiBtn");
+        const btn = document.getElementById("aiSubmitBtn");
+        let savedEndpoint = "";
+        try { savedEndpoint = localStorage.getItem(STORAGE_KEYS.endpoint) || ""; } catch (e) {}
+        const endpoint = (savedEndpoint || document.getElementById("apiEndpoint").value || "").trim();
+
+        if (!prompt) {
+          box.textContent = "Avval savol yoki mavzuni kiriting.";
+          box.style.display = "block";
+          copyBtn.style.display = "none";
+          return;
+        }
+
+        if (endpoint) {
+          btn.disabled = true;
+          btn.textContent = "Javob olinmoqda...";
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ prompt })
+            });
+            if (!res.ok) throw new Error("Server xatosi");
+            const data = await res.json();
+            box.textContent = data.reply || data.answer || data.text || JSON.stringify(data);
+            box.style.display = "block";
+            copyBtn.style.display = "block";
+            btn.disabled = false;
+            btn.textContent = "Javob tayyorlash";
+            return;
+          } catch (err) {
+            btn.disabled = false;
+            btn.textContent = "Javob tayyorlash";
+            showToast("Backend ulanmadi, lokal tavsiya chiqarildi");
+          }
+        }
+
+        const lower = prompt.toLowerCase();
+        let points = [
+          "1. Amaldagi ichki buyruq, jadval va me’yoriy hujjatlar asosida vazifani aniq bo‘limlarga ajrating.",
+          "2. Har bir band bo‘yicha mas’ul xodim, ijro muddati va tekshiruv mezonini belgilang.",
+          "3. Yakuniy natijani tasdiqlovchi hujjat/jadval shaklida rasmiylashtirib, nusxasini saqlang."
+        ];
+
+        if (lower.includes("avloniy") || lower.includes("malaka")) {
+          points = [
+            "1. Xodimlarning amaldagi sertifikat/guvohnoma sanalarini tizim ma’lumotlari bilan qatorma-qator solishtiring.",
+            "2. Kurs yakunlangan sana, soat hajmi va xodim F.I.Sh. imlosidagi farqlarni alohida ro‘yxatga oling.",
+            "3. Muddati yaqinlashgan yoki aniqlashtirilishi kerak bo‘lgan pedagoglar bo‘yicha navbatdagi rejani belgilang."
+          ];
+        } else if (lower.includes("dars") || lower.includes("metod")) {
+          points = [
+            "1. Dars maqsadini o‘quvchi/tarbiyalanuvchi erishadigan aniq natija ko‘rinishida yozing.",
+            "2. Vaqtni taqsimlang: kirish va rag‘batlantirish, yangi bilim, amaliy mashq hamda xulosa/baholash.",
+            "3. Barcha ishtirokchilarni jalb qiladigan sodda va tushunarli topshiriqlardan foydalaning."
+          ];
+        } else if (lower.includes("mtt") || lower.includes("logoped") || lower.includes("tarbiyachi")) {
+          points = [
+            "1. Guruhlar va mutaxassislar kesimida ish jadvali, kundalik faoliyat va hujjatlar yuritilishini tekshiring.",
+            "2. Tarbiyachi, logoped va metodik xodimlarning hisobot shakllarini bir xil tartibda yuritishni yo‘lga qo‘ying.",
+            "3. Aniqlangan kamchiliklar bo‘yicha uslubiy tavsiya va qayta tekshiruv sanasini belgilang."
+          ];
+        }
+
+        box.textContent = `«${prompt}» bo‘yicha yo‘riqnoma:\n\n${points.join("\n")}`;
+        box.style.display = "block";
+        copyBtn.style.display = "block";
+      }
+
+      function getStaffRecords() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEYS.staff) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveStaffRecords(list) {
+        try { localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(list)); } catch (e) {}
+        updateStats();
+      }
+
+      function addStaffRecord() {
+        const name = document.getElementById("staffName").value.trim();
+        const date = document.getElementById("staffDate").value || "Sana ko‘rsatilmagan";
+        const status = document.getElementById("staffStatus").value;
+        if (!name) {
+          showToast("Xodim F.I.Sh. ni kiriting");
+          return;
+        }
+        const list = getStaffRecords();
+        list.unshift({ id: Date.now().toString(), name, date, status });
+        saveStaffRecords(list);
+        document.getElementById("staffName").value = "";
+        renderStaffList();
+        showToast("Ro‘yxatga qo‘shildi!");
+      }
+
+      function deleteStaffRecord(id) {
+        const list = getStaffRecords().filter(item => item.id !== id);
+        saveStaffRecords(list);
+        renderStaffList();
+        showToast("O‘chirildi");
+      }
+
+      function renderStaffList() {
+        const filter = document.getElementById("staffFilter").value;
+        const container = document.getElementById("staffList");
+        const items = getStaffRecords().filter(item => filter === "ALL" || item.status === filter);
+
+        if (!items.length) {
+          container.innerHTML = `<p style="margin-top:10px; font-size:12px; color:var(--muted);">Hozircha yozuvlar yo‘q.</p>`;
+          return;
+        }
+
+        container.innerHTML = items.map(item => {
+          let badgeClass = "st-check";
+          if (item.status === "Tekshirildi") badgeClass = "st-ok";
+          else if (item.status === "Muddati yaqin") badgeClass = "st-warn";
+
+          return `
+            <div class="staff-item">
+              <div>
+                <div class="staff-name">${escapeHtml(item.name)}</div>
+                <div class="staff-meta">Sana: ${escapeHtml(item.date)}</div>
+                <span class="status-pill ${badgeClass}">${escapeHtml(item.status)}</span>
+              </div>
+              <button class="btn-danger-sm" type="button" data-delete-id="${item.id}">O‘chirish</button>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-delete-id]").forEach(btn => {
+          btn.addEventListener("click", () => deleteStaffRecord(btn.getAttribute("data-delete-id")));
+        });
+      }
+
+      function updateStats() {
+        const count = getStaffRecords().length;
+        const el = document.getElementById("staffCountStat");
+        if (el) el.textContent = `${count} nafar`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      document.querySelectorAll(".nav-btn[data-tab], [data-goto-tab]").forEach(el => {
+        el.addEventListener("click", () => openTab(el.getAttribute("data-tab") || el.getAttribute("data-goto-tab")));
+      });
+
+      const heroDocsBtn = document.getElementById("heroDocsBtn");
+      if (heroDocsBtn) heroDocsBtn.addEventListener("click", () => openTab("docs"));
+
+      document.querySelectorAll("[data-preset-type]").forEach(el => {
+        el.addEventListener("click", () => {
+          openDocPreset(el.getAttribute("data-preset-type"), el.getAttribute("data-preset-topic") || "");
+        });
+      });
+
+      document.querySelectorAll(".chip[data-prompt]").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.getElementById("aiPrompt").value = chip.getAttribute("data-prompt");
+        });
+      });
+
+      document.getElementById("buildDocBtn").addEventListener("click", buildDocument);
+      document.getElementById("copyDocBtn").addEventListener("click", () => copyRawString(document.getElementById("docEditor").value));
+      document.getElementById("downloadDocBtn").addEventListener("click", downloadDocFile);
+      document.getElementById("sendBotBtn").addEventListener("click", sendDocToBot);
+      document.getElementById("addStaffBtn").addEventListener("click", addStaffRecord);
+      document.getElementById("staffFilter").addEventListener("change", renderStaffList);
+      document.getElementById("aiSubmitBtn").addEventListener("click", runAssistant);
+      document.getElementById("copyAiBtn").addEventListener("click", () => copyRawString(document.getElementById("aiOutput").textContent));
+      document.getElementById("saveEndpointBtn").addEventListener("click", () => {
+        const val = document.getElementById("apiEndpoint").value.trim();
+        try { localStorage.setItem(STORAGE_KEYS.endpoint, val); } catch (e) {}
+        showToast(val ? "Endpoint saqlandi!" : "Endpoint tozalandi");
+      });
+
+      try {
+        const savedEndpoint = localStorage.getItem(STORAGE_KEYS.endpoint);
+        if (savedEndpoint) document.getElementById("apiEndpoint").value = savedEndpoint;
+        const lastDoc = localStorage.getItem(STORAGE_KEYS.lastDoc);
+        if (lastDoc) {
+          const editor = document.getElementById("docEditor");
+          editor.value = lastDoc;
+          editor.style.display = "block";
+          document.getElementById("docActions").style.display = "grid";
+        }
+      } catch (e) {}
+
+      updateStats();
+      renderStaffList();
+    })();
+  </script>
+</body>
+</html>
