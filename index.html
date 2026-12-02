@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pedagog yordamchi</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 16px 88px;
+      line-height: 1.5;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #082f49;
+      margin-top: 10px;
+    }
+
+    .btn.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.success {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+
+    .output-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      color: #e2e8f0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #111827;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 id="greeting">Assalomu alaykum, Ustoz!</h1>
+    <p>Maktab va MTT pedagoglari uchun raqamli yordamchi</p>
+    <span class="badge" id="userBadge">Telegram Mini App</span>
+  </div>
+
+  <!-- 1-bo'lim: Asosiy -->
+  <div id="home" class="section active">
+    <div class="card">
+      <h2>Malaka oshirish va hujjatlar</h2>
+      <p>MTT va maktab pedagoglarining malaka oshirish ma’lumotlarini tekshirish hamda rasmiy topshiriq/xat namunasini tez tayyorlash.</p>
+      <button class="btn" onclick="switchTab('docs')">Hujjat tayyorlashga o‘tish</button>
+    </div>
+
+    <div class="card">
+      <h2>Tezkor eslatma</h2>
+      <p>LMS Avloniy tizimidagi ma’lumotlar bilan amaliy holatni solishtirib, har bir pedagog bo‘yicha oxirgi malaka oshirish sanasini aniqlik bilan tekshiring.</p>
+    </div>
+  </div>
+
+  <!-- 2-bo'lim: Hujjat konstruktori -->
+  <div id="docs" class="section">
+    <div class="card">
+      <h2>Topshiriq / Ma’lumotnoma namunasini tuzish</h2>
+
+      <label for="orgType">Tashkilot turi</label>
+      <select id="orgType">
+        <option value="MTT">Maktabgacha ta’lim tashkiloti (MTT)</option>
+        <option value="Maktab">Umumta’lim maktabi</option>
+      </select>
+
+      <label for="docTitle">Mavzu / Vazifa</label>
+      <input id="docTitle" type="text" placeholder="Masalan: Pedagoglar malaka oshirish ma’lumotlarini solishtirish" />
+
+      <label for="deadline">Muddat</label>
+      <input id="deadline" type="date" />
+
+      <button class="btn" onclick="generateDoc()">Matn tayyorlash</button>
+
+      <div id="docResult" class="output-box" style="display:none;"></div>
+      <button id="copyBtn" class="btn success" style="display:none;" onclick="copyDoc()">Matndan nusxa olish</button>
+    </div>
+  </div>
+
+  <!-- 3-bo'lim: Yordamchi -->
+  <div id="help" class="section">
+    <div class="card">
+      <h2>Pedagogik yordamchi</h2>
+      <p>Savol yoki yo‘nalishni kiriting — tezkor yo‘riqnoma matni shakllantiriladi.</p>
+      <textarea id="questionInput" placeholder="Masalan: MTT tarbiyachilari uchun malaka oshirish jadvalini qanday rasmiylashtirish kerak?"></textarea>
+      <button class="btn" onclick="generateTip()">Yo‘riqnoma chiqarish</button>
+      <div id="tipResult" class="output-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Asosiy</button>
+    <button class="nav-btn" data-tab="docs" onclick="switchTab('docs')">Hujjat</button>
+    <button class="nav-btn" data-tab="help" onclick="switchTab('help')">Yordamchi</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user && user.first_name) {
+        document.getElementById("greeting").textContent = `Assalomu alaykum, ${user.first_name}!`;
+        document.getElementById("userBadge").textContent = `ID: ${user.id}`;
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelector(`.nav-btn[data-tab="${tabId}"]`).classList.add("active");
+    }
+
+    function generateDoc() {
+      const org = document.getElementById("orgType").value;
+      const title = document.getElementById("docTitle").value.trim() || "Pedagog kadrlar ma’lumotlarini aniqlashtirish";
+      const deadline = document.getElementById("deadline").value || "belgilangan muddatgacha";
+
+      const text =
+`TOPSHIRIQ / MA’LUMOTNOMA LOYIHASI
+
+Tashkilot: ${org}
+Mavzu: ${title}
+Ijro muddati: ${deadline}
+
+Vazifalar:
+1. Pedagog kadrlarning malaka oshirish kurslaridan o‘tgan sanalarini tizimdagi ma’lumotlar bilan solishtirish.
+2. Aniqlangan tafovutlar yuzasidan asoslantirilgan jadvalni shakllantirish.
+3. Tayyorlangan ma’lumotlarni belgilangan muddatda mas’ulga taqdim etish.`;
+
+      const box = document.getElementById("docResult");
+      box.textContent = text;
+      box.style.display = "block";
+      document.getElementById("copyBtn").style.display = "block";
+    }
+
+    function copyDoc() {
+      const text = document.getElementById("docResult").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Matn nusxalandi!");
+      });
+    }
+
+    function generateTip() {
+      const q = document.getElementById("questionInput").value.trim();
+      const box = document.getElementById("tipResult");
+      if (!q) {
+        box.textContent = "Avval savol yoki mavzuni yozing.";
+        box.style.display = "block";
+        return;
+      }
+      box.textContent =
+`«${q}» bo‘yicha tavsiya:
+
+• Avvalo amaldagi ichki buyruq va hujjatlar asosida barcha xodimlar ro‘yxatini tekshiring.
+• Har bir pedagogning oxirgi malaka oshirish sertifikati/sanasini alohida ustunda qayd eting.
+• Shartnomalar, buyruqlar va hisobot nusxalarini tartibli papkada saqlang.`;
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>
